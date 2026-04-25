@@ -1,0 +1,20 @@
+Is this a good use case for an Agent? If so, how to proceed to one?
+---
+My company is more interested in developers to create and use AI agents to do the research and development work.
+I am currently doing following work. Please suggest if this can be converted to agent?
+---
+We have multiple Vector files separated with their starting letter of code like J_VEC.txt for J.08.
+Each Code vector in these files contains the medical terms that determine the code.
+These Vec files used to train models to identify medical codes when medical code send to the models.
+Some details about ICD-10-CM and ICD-10-PCS (U.S.):
+Codes updated annually, with changes typically taking effect on October 1 each year.
+Occasionally, there are mid-year updates (e.g., April 1) for urgent public health needs.
+As we get new codes with the description as part of these updates, we need to use LLMs to get additional/synonym terms based on the description associated to the code.
+I have started a python script which currently references multiple files like(Current vector file, Updated ICD10 file with descriptions, Vector writing practice file, guard rails with pair codes to avoid overlaps, etc.. )
+I am only considering getting the vector terms for newly added codes.
+Steps to follow:
+1. Compare current vector file with updated file and get the missing codes
+2. For each code of the missing code list, take the description from updated file, send the terms to LLM (along with a system prompt) and get the medical synonyms for that particular term and create a file with terms
+3. Merge the new terms along with the terms in updated file deduction into existing vector file. There certain guard rails, standards and rules to follow while creating vectors for each code with terms retrieved from LLM.
+4. This file needs to added in C++ solution. The solution need to be build successfully to be consider as a new file candidate for model training.
+5. If the build fails, look at the .err file in bin folder and the error most probably for the overlapping terms. As per the model rules, there are terms should not be overlapped between codes. The guard rails/pair guards need to be updated and repeat the merge process so that the final merged file will not have those terms overlapped for those pair codes. Build the C++ file by replacing the newly merged vector file and repeat the process if error occurred.
